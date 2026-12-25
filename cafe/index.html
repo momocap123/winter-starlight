@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#3e5a48"><link rel="icon" href="data:,">
+<title>Lucky Star Café · 圣诞小屋</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;color:#364f42;background-color:#476354;background-image:linear-gradient(90deg,#192f262e 50%,transparent 50%),linear-gradient(#192f262e 50%,transparent 50%);background-size:52px 52px}
+main{width:min(90vw,400px);text-align:center;background:#fff7e7;border-radius:16px;padding:34px 27px;outline:1.6px dashed #b77467aa;outline-offset:-12px;box-shadow:0 16px 50px #1e181840}
+small{font:600 14px Georgia;color:#9d4345;letter-spacing:.15em}h1{font:italic 36px Georgia;margin:18px 0}p{font:16px/1.7 system-ui;margin:12px auto}
+progress{accent-color:#9d4345;width:80%;height:10px}button{background:#364f42;border:0;border-radius:28px;padding:12px 24px;color:#fff7e7;font-size:16px}
+</style></head><body>
+<main><small>★　12.25　★</small><h1>Lucky Star Café</h1><p id="msg" role="status">小屋正在亮灯…</p><progress value="0" max="100"></progress><button hidden onclick="location.reload()">再试一次</button></main>
+<script>
+const statusLine=document.querySelector('#msg'),bar=document.querySelector('progress')
+function stopLoading(msg,retry=false){statusLine.textContent=msg;bar.hidden=true;document.querySelector('button').hidden=!retry}
+async function openGift(){
+ const code=location.hash.slice(1)
+ if(!/^[A-Za-z0-9_-]{43}$/.test(code))return stopLoading('请打开带有 # 和后面一串字符的完整邀请链接，或重新扫描邀请二维码。')
+ if(!window.crypto?.subtle||!window.WebGL2RenderingContext)return stopLoading('请复制完整链接，用新版 Safari 或 Chrome 打开。')
+ const bytes=Uint8Array.from(atob(code.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0))
+ const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt'])
+ const files=["baaf431e8debc095.bin","c8c802d129c7b118.bin","f4ed5e85ddfcc7ac.bin","23c5a752d0a2e5c0.bin","471530c4681891d3.bin","e5c594501c3c765d.bin","fa8fdb1a4afd84a6.bin","72047a0f2d02c262.bin","aff5438c7641bf7a.bin","1992b1e228679ca5.bin","7fe5e9fcd6c10653.bin","368ff44e5446bf75.bin"],total=19819888
+ const parts=new Array(files.length)
+ let next=0,done=0
+ async function worker(){
+  while(next<files.length){
+   const i=next++
+   for(let n=0;n<3;n++){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000)
+    try{
+     const res=await fetch('./'+files[i],{signal:controller.signal,credentials:'omit',cache:n?'reload':'default'})
+     if(!res.ok)throw Error('load')
+     parts[i]=await res.arrayBuffer()
+     done+=parts[i].byteLength
+     bar.value=Math.floor(done*100/total)
+     statusLine.textContent='小屋正在亮灯… '+bar.value+'%'
+     break
+    }catch(e){if(n===2)throw e;await new Promise(resolve=>setTimeout(resolve,800*(n+1)))}
+    finally{clearTimeout(timer)}
+   }
+  }
+ }
+ try{await Promise.all(Array.from({length:4},worker))}catch{return stopLoading('小屋暂时没能载入，请检查网络后重试。',true)}
+ const data=new Uint8Array(await new Blob(parts).arrayBuffer());parts.length=0
+ let plain
+ try{plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12))}
+ catch{return stopLoading('邀请链接可能不完整，请重新扫描二维码或复制原链接。')}
+ const view=new DataView(plain),decoder=new TextDecoder(),chunks=[]
+ for(let p=0;p<view.byteLength;){
+  const size=view.getUint32(p);p+=4
+  const field=new Uint8Array(plain,p,size);p+=size
+  if(chunks.length%2){
+   const words=[]
+   for(let i=0;i<size;i+=12288)words.push(btoa(String.fromCharCode(...field.subarray(i,i+12288))))
+   chunks.push(words.join(''))
+  }else chunks.push(decoder.decode(field))
+ }
+ const html=chunks.join('')
+ document.open();document.write(html);document.close()
+}
+openGift().catch(()=>stopLoading('请复制完整链接，在 Safari 或 Chrome 中重新打开。',true))
+</script></body></html>

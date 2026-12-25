@@ -33,7 +33,7 @@ function album(items){
     if(e.key==='ArrowRight')change(1)
   }
   photo.ontouchstart=e=>x=e.touches[0].clientX
-  photo.ontouchend=e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)change(Math.sign(d))}
+  photo.ontouchend=e=>{const d=x-e.changedTouches[0].clientX;if(Math.abs(d)>40)change(Math.sign(d))}
   btn.onclick=()=>{change(0);viewer.showModal()}
 }
 async function openGift(){

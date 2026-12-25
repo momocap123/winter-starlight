@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3c5aa1"><title>圣诞特快列车</title>
+<link rel="icon" href="data:,">
+<style>
+body{margin:0;background:#3c5aa1;color:#fff4d7;font:16px system-ui,sans-serif;display:grid;height:100vh;height:100dvh;place-items:center}
+main{text-align:center;max-width:82vw}b{letter-spacing:3px;font:700 13px monospace;color:#ffe8a0}h1{font-size:28px;letter-spacing:3px;text-shadow:0 3px #263e70}
+p{line-height:1.7;max-width:22em;font-size:15px}progress{width:100%;height:10px;accent-color:#ffd679}button{font:inherit;color:#68352a;font-weight:bold;background:#ffe6a4;border:3px solid #63332f;padding:9px 20px;border-radius:6px}
+</style></head><body>
+<main><b>✦　CHRISTMAS EXPRESS　✦</b><h1>圣诞特快列车</h1><progress max="100"></progress><p role="status">正在检票…</p><button hidden onclick="location.reload()">重新检票</button><noscript>请在启用了 JavaScript 的浏览器中打开。</noscript></main>
+<script>
+(async function(){
+const bar=document.querySelector('progress'),label=document.querySelector('p')
+function error(message,retry=false){bar.hidden=true;label.textContent=message;document.querySelector('button').hidden=!retry}
+const token=location.hash.slice(1)
+if(!/^[A-Za-z0-9_-]{43}$/.test(token))return error('这张车票缺了一角。请打开朋友发来的完整链接，或重新扫描二维码。')
+if(!window.crypto||!crypto.subtle)return error('请复制完整链接，在新版 Safari 或 Chrome 浏览器中打开。')
+try{
+ const raw=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='),ch=>ch.charCodeAt(0))
+ const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+ const bytes=await new Promise((resolve,reject)=>{
+  const req=new XMLHttpRequest()
+  req.open('GET','./train.bin')
+  req.responseType='arraybuffer'
+  req.timeout=120000
+  req.onprogress=e=>{let n=Math.min(99,Math.floor(100*e.loaded/(e.total||7445816)));bar.value=n;label.textContent='正在准备车厢　'+n+'%'}
+  req.onload=()=>req.status===200&&req.response.byteLength===7445816?resolve(new Uint8Array(req.response)):reject()
+  req.onerror=req.ontimeout=req.onabort=()=>reject()
+  req.send()
+ })
+ bar.value=100;label.textContent='检票中，请稍候…'
+ let game
+ try{game=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12))}
+ catch(e){return error('车票未通过验证。请重新扫描二维码或使用原始完整链接。')}
+ const html=new TextDecoder().decode(game)
+ document.open();document.write(html);document.close()
+}catch(e){error('车厢加载中断了。请检查网络后重试，或复制完整链接到系统浏览器打开。',true)}
+})()
+</script></body></html>

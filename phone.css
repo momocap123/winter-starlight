@@ -1,0 +1,36 @@
+#entry,.simple{background:#0c1e39 url(./eve.svg) bottom center / max(100vw,780px) auto no-repeat;min-height:100vh;min-height:100dvh}
+#entry{padding:24vh 8vw;text-align:center}
+#entry h1{font-size:clamp(24px,6vw,46px)}
+#entry p{font-size:16px;line-height:1.8;color:#bddcf7}
+#loading{background:#061225;color:#d6ebff;pointer-events:none}
+.intro #album{display:block;border-radius:22px;letter-spacing:1px;font-size:14px;padding:9px 16px}
+#memories{background:transparent;border:0;box-shadow:none;width:100vw;max-width:100vw;max-height:100dvh;padding:0 0 12px;text-align:center;overflow:hidden}
+#memories::backdrop{background:#030b19f5}
+#memories img{max-width:96vw;height:calc(100vh - 158px);height:calc(100dvh - 158px);object-fit:contain;touch-action:pan-y}
+#memories>div{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:10px;color:white}
+#memories button{padding:11px 20px;font-size:16px}
+#memories #hide-album{display:block;margin:3px 4vw 10px auto;border-radius:50%;font:26px/1 sans-serif;padding:7px 12px}
+body:has(#memories[open]) :is(.topbar,.intro,.control-panel,.shape-dock,footer,.scene-caption){opacity:0}
+.simple :is(#scene,.control-panel,footer,.shape-dock,.scene-caption,.top-actions){display:none}
+.simple .intro{top:24vh}
+@media(max-width:760px){
+ .intro #album{position:fixed;bottom:10px;left:14px;margin:0;font-size:13px;padding:8px 13px}
+ .intro{top:114px}
+ .control-panel{top:68px}
+ .topbar{top:14px}
+ #read-letter{font-size:13px}
+ footer{left:auto}
+ footer>span:first-child{display:none}
+ #photo-dialog .photo-nav,#photo-dialog #close-photo{opacity:1}
+ .simple .intro #album{position:static;margin:18px auto}
+ .simple .intro{display:grid;justify-content:center;text-align:center;gap:20px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .intro{top:70px;left:10px;right:auto;display:grid;gap:8px}
+ .intro h1{font-size:20px;margin:0}
+ .intro p,.edition,#photo-shortcuts,.scene-caption{display:none}
+ .intro #album{position:static;margin:0}
+ .shape-dock{bottom:42px}
+ .shape-dock button{padding:3px;min-width:68px}
+ footer{bottom:5px}
+}

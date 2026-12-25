@@ -1,0 +1,71 @@
+:root{background:#020815;color:#eef8ff}
+.brand,.shape-dock button.selected,.scene-caption strong{color:#dfedff}
+.brand small,.edition,.intro p,.privacy,footer,.scene-caption span{color:#aec6e2}
+footer #creator-credit{display:none!important}
+.edition{letter-spacing:3.6px}
+.intro{top:clamp(110px,22vh,300px)}
+h1{margin:16px 0;text-shadow:0 2px 25px #89bdff45}
+.intro p{margin:0 0 21px}
+.intro #photo-status{display:none}
+#settings-drawer .upload-button{padding:8px 12px;background:#cce6ff;border-color:#deefff;color:#122640}
+.album-label{margin-top:26px;color:#c2d7ed;letter-spacing:2px;font-size:12px}
+#photo-shortcuts{margin-top:11px;max-width:238px;scrollbar-color:#9ac8f788 transparent}
+#photo-shortcuts button{border-color:#aaccee99;background:#0b192d;padding:2px}
+#photo-shortcuts button:hover{border-color:white}
+button,select,.panel-actions button,.shape-dock,#gesture-guide,#settings-drawer{border-color:#9ccfff44;background:#0c192de6;color:#c9dffa}
+.shape-dock button{color:#a4bad3}
+.shape-dock button.selected,.panel-actions [aria-expanded=true]{border-color:#a8d5ff66;background:#84beff22;color:#e1f6ff}
+button:hover:not(:disabled){background:#183354;border-color:#95c5fc}
+.panel-actions #start,.panel-actions #stop,#read-letter{color:#102749;border-color:#c0e6ff;background:linear-gradient(110deg,#e2f6ff,#a8cfff)}
+#read-letter{display:inline-flex;align-items:center;gap:12px;font-size:15px;letter-spacing:2px;padding:14px 22px;box-shadow:0 3px 26px #72affe29;transition:.3s}
+#read-letter:hover,.panel-actions #start:hover{background:#ecfaff;box-shadow:0 0 30px #88bdfd55}
+.scene-caption{left:50%;transform:translateX(-50%);text-shadow:0 1px 7px #030919;bottom:156px}
+.scene-caption strong{font-size:15px;margin-top:5px}
+body:has(#letter[open]) :is(.intro,.topbar,.control-panel,.shape-dock,footer,.scene-caption){opacity:0}
+#letter{position:fixed;width:min(700px,94vw);max-width:none;max-height:none;overflow:hidden;padding:0;border:1px solid #add8ff99;border-radius:16px;background:#f4f9ff;color:#1c3552;box-shadow:0 30px 110px #000a}
+#letter::backdrop{background:#040e23a8;backdrop-filter:blur(13px)}
+#close-letter{position:absolute;top:14px;right:16px;width:35px;height:35px;border-radius:50%;font:22px/1 Arial;color:#f0f8ff;background:#112c50bb;border-color:#bddfff7a;padding:0}
+#close-letter:hover{background:#17335a}
+.paper{max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#78a4c9 #dbeafa;outline:none;background:linear-gradient(#f7fbff,#ebf4ff);--pad:clamp(22px,6vw,62px)}
+.envelope{background:#102543 url(./eve.svg) center bottom/cover no-repeat;padding:44px var(--pad) 0;height:182px;color:white}
+#letter time{display:block;font:13px Georgia,serif;letter-spacing:3px}
+.envelope time{color:#bcd9fc}
+#greeting,#sign{font:normal 30px/1.45 KaiTi,STKaiti,SimSun,serif;letter-spacing:3px;margin:14px 0}
+#letter article{padding:15px var(--pad) 38px;font:18px/2.02 'Songti SC',SimSun,serif;letter-spacing:.5px;text-align:justify}
+#letter p{margin:0 0 1.12em}
+.snow{color:#779ecc;text-align:center;font-size:14px;margin:25px 0}
+#letter .wish{color:#255388;font:italic 23px/1.5 Georgia,serif;text-align:left;margin-top:30px;letter-spacing:0}
+#sign{text-align:right;font-size:26px}
+#sign time{margin-top:6px;color:#506b89}
+#back-tree{display:block;background:transparent;border-color:#8eaacd;color:#325b83;margin:34px auto 0;letter-spacing:2px;padding:10px 17px}
+#back-tree:hover{background:#daeaff}
+@media(min-width:761px) and (max-height:790px){
+ .intro{top:18vh}
+ h1{font-size:min(6.3vh,3.8vw);margin:1.6vh 0}
+ .intro p{margin-bottom:2vh}
+ .album-label{margin-top:2.8vh}
+ .scene-caption{display:none}
+}
+@media(max-height:665px){#photo-shortcuts{max-height:42px}.intro p{display:none}.album-label{margin-top:12px}}
+@media(max-width:760px){
+ .intro{top:128px;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between}
+ .edition{display:none}
+ h1{font-size:clamp(15px,4.8vw,22px);letter-spacing:1px;margin:0;text-shadow:0 1px 4px #000,0 1px 14px #000}
+ h1 br{display:none}
+ #read-letter{font-size:12px;letter-spacing:1px;gap:6px;padding:10px 11px}
+ #read-letter svg{width:17px}
+ .album-label,#photo-shortcuts{display:none}
+ .envelope{height:clamp(125px,28vw,180px);padding-top:21px;background-size:100% auto;background-color:#102543}
+ #greeting{font-size:23px;margin-top:10px}
+ #letter article{font-size:16px;line-height:1.95}
+ #letter .wish{font-size:19px}
+ #letter time{font-size:11px}
+ #letter{padding-top:40px;background:#102543}
+ #letter::before{content:'冬夜的圣诞来信';position:absolute;top:16px;left:var(--offset,6vw);color:#c3daf5;font-size:12px;letter-spacing:3px}
+ #close-letter{top:7px;right:10px;width:31px;height:31px}
+ .paper{max-height:calc(92dvh - 40px)}
+}
+@media(max-width:360px){
+ #read-letter{letter-spacing:0;padding:8px}
+ h1{letter-spacing:0}
+}

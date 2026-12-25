@@ -25,7 +25,15 @@ function album(items){
   }
   viewer.querySelector('#prev').onclick=()=>change(-1)
   viewer.querySelector('#next').onclick=()=>change(1)
-  viewer.querySelector('#hide-album').onclick=()=>viewer.close()
+  const close=viewer.querySelector('#hide-album')
+  close.onclick=()=>viewer.close()
+  close.addEventListener('touchend',event=>{
+    const touch=event.changedTouches[0]
+    if(touch && document.elementFromPoint(touch.clientX,touch.clientY)===close){
+      event.preventDefault()
+      viewer.close()
+    }
+  },{passive:false})
   viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
   viewer.onkeydown=e=>{
     e.stopPropagation()
